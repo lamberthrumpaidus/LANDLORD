@@ -62,3 +62,12 @@ Branch `main` memuat versi produksi. Pengembangan berikutnya dikelola pada [next
 <div align="center">
   <sub>Dikembangkan oleh <a href="https://github.com/lamberthrumpaidus/lamberthrumpaidus">Lamberth Rumpaidus</a></sub>
 </div>
+
+
+---
+
+## Akses Resmi
+
+- **Website Utama**: [https://lamberthrumpaidus.tech/landlord/](https://lamberthrumpaidus.tech/landlord/)
+- **Portofolio Gateway**: [https://lamberthrumpaidus.tech/](https://lamberthrumpaidus.tech/)
+- **Kredit**: Create by LamberthRumpaidus

@@ -1105,16 +1105,16 @@ function discoveryMesh(mesh){
 }
 function save(){try{const raw=JSON.stringify({seals:game.seals,bosses:game.bosses,essence:game.essence,kills:game.kills,z:player.z,x:player.x,checkpoint:game.checkpoint,checkpointX:game.checkpointX,missionEnd:game.missionEnd,finishedGate:game.missionEnd,mapLength:LEN,relics:game.relics,visited:game.visited,explored:game.explored,chests:chestTaken,shards:shardTaken,brokenCrates:breakables.map(b=>b.dead)});if(window.LandlordSaveStore)LandlordSaveStore.write(raw);else localStorage.setItem('landlord-openrealms-save-v1',raw)}catch{}}
 function load(){let x;try{x=JSON.parse((window.LandlordSaveStore?LandlordSaveStore.getRaw():localStorage.getItem('landlord-openrealms-save-v1'))||'null')}catch{}if(!x||!Array.isArray(x.seals)||x.seals.length!==7)return false;
- game.seals=x.seals.map(Boolean);game.bosses=(x.bosses?.length===7?x.bosses:new Array(7).fill(false)).map(Boolean);game.essence=Number(x.essence)||0;game.kills=Number(x.kills)||0;game.checkpoint=Number(x.checkpoint)||6;game.checkpointX=Number(x.checkpointX)||0;game.missionEnd=x.finishedGate===true;game.relics=(Array.isArray(x.relics)&&x.relics.length===7?x.relics:new Array(7).fill(false)).map(Boolean);
+ game.seals=x.seals.map(Boolean);game.bosses=(Array.isArray(x.bosses)&&x.bosses.length===7?x.bosses:new Array(7).fill(false)).map(Boolean);const finite=(v,fallback)=>typeof v==='number'&&Number.isFinite(v)?v:fallback;game.essence=Math.max(0,Math.floor(finite(x.essence,0)));game.kills=Math.max(0,Math.floor(finite(x.kills,0)));game.checkpoint=finite(x.checkpoint,6);game.checkpointX=finite(x.checkpointX,0);game.missionEnd=x.finishedGate===true;game.relics=(Array.isArray(x.relics)&&x.relics.length===7?x.relics:new Array(7).fill(false)).map(Boolean);
  chestTaken=(Array.isArray(x.chests)&&x.chests.length===21?x.chests:new Array(21).fill(false)).map(Boolean);
  shardTaken=(Array.isArray(x.shards)&&x.shards.length===28?x.shards:new Array(28).fill(false)).map(Boolean);
  resetBreakables();if(Array.isArray(x.brokenCrates))breakables.forEach((b,i)=>{if(x.brokenCrates[i]){b.dead=true;b.hp=0;b.solid.active=false}});
- const lengthRatio=LEN/(Number(x.mapLength)||180);
+ const savedLength=finite(x.mapLength,180);const lengthRatio=LEN/(savedLength>0?savedLength:180);
  game.visited=(Array.isArray(x.visited)&&x.visited.length===7?x.visited:new Array(7).fill(false)).map(Boolean);
  game.explored=(Array.isArray(x.explored)&&x.explored.length===7?x.explored:Array.from({length:7},()=>[])).map(a=>Array.isArray(a)?a.slice(-320).map(p=>Array.isArray(p)?[Number(p[0])||0,(Number(p[1])||0)*lengthRatio]:[0,0]):[]);
  game.flying=false;game.secretFlight=false;
- player.z=clamp((Number(x.z)||18)*lengthRatio,3,END-5);
- player.x=clamp(Number(x.x)||roadCenter(player.z),-79,79);
+ player.z=clamp(finite(x.z,18)*lengthRatio,3,END-5);
+ player.x=clamp(finite(x.x,roadCenter(player.z)),-79,79);
  game.checkpoint=clamp(game.checkpoint*lengthRatio,3,END-5);
  game.checkpointX=roadCenter(game.checkpoint);
 game.visited[zoneOf(player.z)]=true;return true}

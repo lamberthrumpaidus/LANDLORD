@@ -17,7 +17,11 @@
 #overlay:has(#play:not([hidden])) #menuScene .landlord-menu-buttons #play{background:linear-gradient(110deg,#f4d99d,#bc9352)!important;color:#10151b!important}
 #overlay:has(#play:not([hidden])) #menuScene .landlord-menu-credit{justify-content:flex-start!important;margin:22px 0 0!important;max-width:310px}
 #titleChapter{display:none}
-#overlay:has(#menuScene:not([hidden])):has(#play:not([hidden])) #titleChapter{display:block;position:absolute;right:4vw;bottom:6vh;color:#f2dfb0;text-align:right;pointer-events:none;text-shadow:0 2px 12px #000}
+#overlay:has(#menuScene:not([hidden])):has(#play:not([hidden])) #titleChapter{display:block;position:absolute;right:4vw;bottom:clamp(84px,12vh,124px);color:#f2dfb0;text-align:right;pointer-events:none;text-shadow:0 2px 12px #000,0 0 28px rgba(242,223,176,.22);animation:ll-chapter-in .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes ll-chapter-in{from{opacity:0;filter:blur(4px);transform:translate3d(0,14px,0) scale(.96)}to{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}}
+#overlay:has(#play:not([hidden])) #menuScene{animation:ll-menu-in .65s cubic-bezier(.22,1,.36,1) both;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 64px rgba(0,0,0,.62)}
+@keyframes ll-menu-in{from{opacity:0;filter:blur(4px);transform:translate3d(-12px,8px,0) scale(.98)}to{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#titleChapter,#menuScene{animation:none!important}}
 #titleChapter span{display:block;font:600 10px/1.4 system-ui;letter-spacing:.28em;color:#b8c2ce}
 #titleChapter strong{font:400 clamp(24px,3vw,44px)/1.1 Georgia,serif;letter-spacing:.09em}
 @media(max-width:660px){
